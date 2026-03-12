@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Resultados Lotería Dominicana</title>
+
+<script>
+
+async function cargarResultados(){
+
+let datos = await fetch("resultados.json")
+
+let r = await datos.json()
+
+document.getElementById("primero").innerText = r.primero
+document.getElementById("segundo").innerText = r.segundo
+document.getElementById("tercero").innerText = r.tercero
+
+}
+
+setInterval(cargarResultados,5000)
+
+</script>
+
+</head>
+
+<body onload="cargarResultados()">
+
+<h1>Resultados Lotería Nacional</h1>
+
+<h2>1er Premio</h2>
+<div id="primero">--</div>
+
+<h2>2do Premio</h2>
+<div id="segundo">--</div>
+
+<h2>3er Premio</h2>
+<div id="tercero">--</div>
+
+</body>
+</html>
